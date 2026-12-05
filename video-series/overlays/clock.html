@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:V;font-weight:900;src:url(fonts/vazirmatn-900.ttf)}
+html,body{margin:0;width:1080px;height:1920px;background:transparent}
+.c{position:absolute;font-family:V;font-weight:900;color:#F3B433;direction:ltr;text-shadow:0 0 40px rgba(243,180,51,.6),0 4px 18px rgba(0,0,0,.6)}
+</style></head><body><div id="t" class="c"></div><script>
+const q=new URLSearchParams(location.search),t=document.getElementById('t');
+t.textContent=q.get('txt');t.style.fontSize=q.get('size')+'px';
+if(q.get('pos')=='center'){t.style.left='0';t.style.right='0';t.style.textAlign='center';t.style.top='760px'}
+else{t.style.right='60px';t.style.top='70px'}
+</script></body></html>
