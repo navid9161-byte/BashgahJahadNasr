@@ -7,7 +7,7 @@
    "layers": [["E01-2-sub1.png", 6.8, 10]]},
   {"name": "S01-E01-3", "raw": "raw/S01-E01-3.mp4", "music_at": 20,
    "clock": [["clock-0730-corner.png", 0, 10]],
-   "layers": [["E01-3-head.png", 6.8, 10]]},
+   "layers": [["E01-3-head.png", 6.0, 10]]},
   {"name": "S01-E01-4", "raw": "raw/S01-E01-4.mp4", "music_at": 30, "fade_out": 0.8,
    "clock": [["clock-0730-corner.png", 0, 9.4], ["clock-0800-corner.png", 9.4, 10]],
    "layers": [["E01-4-sub1.png", 0.3, 4], ["E01-4-bar.png", 6.5, 10]]}
