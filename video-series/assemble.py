@@ -25,7 +25,7 @@ def build(story, v):
     layers = [(c, s, e, False) for c, s, e in v.get('clock', [])] + [(l[0], l[1], l[2], l[3] if len(l) > 3 else True) for l in v.get('layers', [])]
     for path, _, _, _ in layers:
         inputs += ['-loop', '1', '-t', '10', '-i', os.path.join(OV, path)]
-    f = ['[0:v]scale=1080:1920:flags=lanczos,unsharp=5:5:0.6,format=yuv420p,trim=0:10,setpts=PTS-STARTPTS[v0]']
+    f = ['[0:v]scale=1080:1920:flags=lanczos,unsharp=5:5:0.6,setsar=1,format=yuv420p,trim=0:10,setpts=PTS-STARTPTS[v0]']
     cur = 'v0'
     for i, (path, s, e, fade) in enumerate(layers):
         idx = i + 2
@@ -56,7 +56,7 @@ def main():
     outs = [build(story, v) for v in spec]
     n = len(outs)
     ins = sum([['-i', o] for o in outs], [])
-    chain = ''.join(f'[{i}:v][{i}:a]' for i in range(n)) + f'concat=n={n}:v=1:a=1[v][a]'
+    chain = ''.join(f'[{i}:v]setsar=1[s{i}];' for i in range(n)) + ''.join(f'[s{i}][{i}:a]' for i in range(n)) + f'concat=n={n}:v=1:a=1[v][a]'
     full = os.path.join(story, 'out', os.path.basename(os.path.normpath(story)) + '-full.mp4')
     subprocess.run(['ffmpeg', '-v', 'error', '-y'] + ins + ['-filter_complex', chain, '-map', '[v]', '-map', '[a]',
                     '-c:v', 'libx264', '-crf', '19', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', full], check=True)
