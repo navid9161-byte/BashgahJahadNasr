@@ -68,5 +68,42 @@
     7.8
    ]
   ]
+ },
+ {
+  "name": "S01-E02-4",
+  "raw": "raw/S01-E02-4.mp4",
+  "music_at": 30,
+  "ambient": 1.0,
+  "fade_out": 1.5,
+  "clock": [
+   [
+    "clock-0800-corner.png",
+    0,
+    7.2
+   ],
+   [
+    "clock-0805-corner.png",
+    7.2,
+    10
+   ]
+  ],
+  "layers": [
+   [
+    "flash-gold.png",
+    0,
+    0.4,
+    "out"
+   ],
+   [
+    "E02-4-head.png",
+    6.0,
+    10
+   ],
+   [
+    "E02-4-bar.png",
+    7.4,
+    10
+   ]
+  ]
  }
 ]
