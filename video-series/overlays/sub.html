@@ -2,13 +2,14 @@
 @font-face{font-family:V;font-weight:500;src:url(fonts/vazirmatn-500.ttf)}
 @font-face{font-family:V;font-weight:900;src:url(fonts/vazirmatn-900.ttf)}
 html,body{margin:0;width:1080px;height:1920px;background:transparent}
-#s{white-space:pre-line;position:absolute;left:80px;right:80px;bottom:320px;text-align:center;direction:rtl;font-family:V;font-weight:500;font-size:46px;line-height:1.5;color:#fff;
+#s{white-space:pre-line;position:absolute;left:50%;transform:translateX(-50%);max-width:900px;width:max-content;bottom:320px;text-align:center;background:rgba(10,18,34,.55);border-radius:18px;padding:10px 28px;direction:rtl;font-family:V;font-weight:500;font-size:46px;line-height:1.5;color:#fff;
 text-shadow:0 2px 10px rgba(0,0,0,.85),0 0 24px rgba(0,0,0,.6)}
 #h{white-space:pre-line;position:absolute;left:60px;right:60px;top:780px;text-align:center;direction:rtl;font-family:V;font-weight:900;font-size:74px;line-height:1.35;color:#F3B433;
 text-shadow:0 0 40px rgba(243,180,51,.45),0 4px 18px rgba(0,0,0,.7)}
 #b{position:absolute;left:0;right:0;bottom:470px;display:flex;justify-content:center}
 #b span{background:rgba(13,27,42,.92);border:1.5px solid #F3B433;color:#F3B433;font-family:V;font-weight:900;font-size:34px;padding:12px 30px;direction:rtl}
 #b span:empty{display:none}
+#s:empty{display:none}
 </style></head><body><div id="s"></div><div id="h"></div><div id="b"><span></span></div><script>
 const q=new URLSearchParams(location.search);document.getElementById('s').textContent=q.get('sub')||'';document.getElementById('h').textContent=q.get('head')||''; document.querySelector('#b span').textContent=q.get('bar')||''; if(q.get('top')) document.getElementById('h').style.top=q.get('top')+'px';
 </script></body></html>
