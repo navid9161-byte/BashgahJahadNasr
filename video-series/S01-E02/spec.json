@@ -47,5 +47,31 @@
     10
    ]
   ]
+ },
+ {
+  "name": "S01-E02-3",
+  "raw": "raw/S01-E02-3.mp4",
+  "music_at": 20,
+  "ambient": 1.0,
+  "clock": [
+   [
+    "clock-0800-corner.png",
+    0,
+    10
+   ]
+  ],
+  "layers": [
+   [
+    "flash-white.png",
+    2.5,
+    2.85,
+    "out"
+   ],
+   [
+    "E02-3-sub1.png",
+    4.5,
+    7.8
+   ]
+  ]
  }
 ]
