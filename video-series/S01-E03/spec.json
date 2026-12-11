@@ -1,0 +1,5 @@
+[
+ {"name":"S01-E03-1","raw":"raw/S01-E03-1.mp4","music_at":0,"ambient":1.0,
+  "clock":[["clock-0845-corner.png",0,10]],
+  "layers":[["flash-gold.png",0.55,1.0,"out"],["E03-1-sub1.png",2.6,5.4],["E03-1-sub2.png",8.0,10]]}
+]
