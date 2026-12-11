@@ -18,6 +18,9 @@ for i in range(72):
 for i in range(96):
     shutil.copy(os.path.join(phone,'%04d.png'%i),os.path.join(out,'%04d.png'%f)); f+=1
 of=Image.open(os.path.join(D,'frames/E03-3-office.jpg')).convert('RGB')
-for i in range(72):
-    z=ease(i/72); save(crop(of,792-92*z,1408+242*z,1584-284*z))
+for i in range(34):   # 7.0-8.4s phone rings, push toward phone
+    z=ease(i/34); save(crop(of,792-92*z,1408+242*z,1584-284*z))
+an=Image.open(os.path.join(D,'frames/E03-3-answer.jpg')).convert('RGB')
+for i in range(38):   # 8.4-10s handset at ear
+    z=ease(i/38); save(crop(an,792-40*z,1408-60*z,1584-160*z))
 print(f)
