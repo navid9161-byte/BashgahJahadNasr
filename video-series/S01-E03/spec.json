@@ -54,5 +54,36 @@
     7.6
    ]
   ]
+ },
+ {
+  "name": "S01-E03-3",
+  "raw": "raw/S01-E03-3.mp4",
+  "music_at": 20,
+  "ambient": 1.0,
+  "fade_out": 1.0,
+  "clock": [
+   [
+    "clock-0915-corner.png",
+    0,
+    10
+   ]
+  ],
+  "layers": [
+   [
+    "E03-3-sub1.png",
+    3.6,
+    6.9
+   ],
+   [
+    "E03-3-bar.png",
+    4.0,
+    5.1
+   ],
+   [
+    "E03-3-sub2.png",
+    7.9,
+    10
+   ]
+  ]
  }
 ]
