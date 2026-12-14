@@ -1,5 +1,52 @@
 [
- {"name":"S01-E04-1","raw":"raw/S01-E04-1.mp4","music_at":0,"ambient":1.0,
-  "clock":[["clock-0930-corner.png",0,10]],
-  "layers":[["E04-1-sub1.png",1.0,5.4],["E04-1-sub2.png",6.0,9.8]]}
+ {
+  "name": "S01-E04-1",
+  "raw": "raw/S01-E04-1.mp4",
+  "music_at": 0,
+  "ambient": 1.0,
+  "clock": [
+   [
+    "clock-0930-corner.png",
+    0,
+    10
+   ]
+  ],
+  "layers": [
+   [
+    "E04-1-sub1.png",
+    1.0,
+    5.4
+   ],
+   [
+    "E04-1-sub2.png",
+    6.0,
+    9.8
+   ]
+  ]
+ },
+ {
+  "name": "S01-E04-2",
+  "raw": "raw/S01-E04-2.mp4",
+  "music_at": 10,
+  "ambient": 1.0,
+  "clock": [
+   [
+    "clock-0930-corner.png",
+    0,
+    10
+   ]
+  ],
+  "layers": [
+   [
+    "E04-2-sub1.png",
+    0.4,
+    2.7
+   ],
+   [
+    "E04-2-sub2.png",
+    2.9,
+    4.9
+   ]
+  ]
+ }
 ]
