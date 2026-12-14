@@ -51,10 +51,9 @@ td.n{font-weight:700}
   <div class="card" style="--c:#0F1A2E"><div class="ic">$</div><div class="val">۳۸٬۶۰۰٬۰۰۰٬۰۰۰</div><div class="lab">برآوردِ ریالیِ نیازها</div></div>
  </div>
  <div class="box filters"><div class="f"><label>پروژه</label><div>همه‌ی پروژه‌ها</div></div><div class="f"><label>وضعیت</label><div>همه</div></div><div class="f"><label>دسته</label><div>همه</div></div></div> <div class="box" style="margin-top:14px;padding:12px 16px">
-  <table id="list"><tr><th>شماره</th><th>کالا</th><th>مقدار</th><th>پروژه</th><th>تاریخِ نیاز</th><th>تأمین‌کننده</th><th>وضعیت</th></tr>
-  <tr id="rq"><td class="n">۱۰۴۲</td><td class="n">میلگرد A3 قطرِ ۱۶</td><td>۱۲ تن</td><td>تقاطعِ غیرهم‌سطح</td><td style="color:#D9473B;font-weight:700">۱۴۰۵/۰۹/۲۲</td><td id="sp">تأمین‌کننده‌ی الف</td><td id="st"><span class="g" style="background:#D9473B;font-weight:700;font-size:13px">۱ روز تأخیر</span></td></tr>
-  <tr><td class="n">۱۰۴۳</td><td class="n">سیمِ آرماتوربندی</td><td>۳۰۰ کیلوگرم</td><td>تقاطعِ غیرهم‌سطح</td><td>۱۴۰۵/۰۹/۲۸</td><td>—</td><td><span class="g" style="background:#E5A21E;font-weight:700;font-size:13px">در انتظارِ تأیید</span></td></tr>
-  <tr><td class="n">۱۰۳۸</td><td class="n">تخته‌ی قالب‌بندی</td><td>۲۰۰ عدد</td><td>تقاطعِ غیرهم‌سطح</td><td>۱۴۰۵/۰۹/۲۰</td><td>تأمین‌کننده‌ی ج</td><td><span class="g" style="background:#1FA34A;font-weight:700;font-size:13px">تحویل‌شده</span></td></tr>
+  <table id="list" style="font-size:22px"><tr><th>کالا</th><th>تاریخِ نیاز</th><th>تأمین‌کننده</th><th>وضعیت</th></tr>
+  <tr id="rq"><td class="n">میلگرد ۱۶ — ۱۲ تن</td><td style="color:#D9473B;font-weight:700">دیروز</td><td id="sp">تأمین‌کننده‌ی الف</td><td id="st"><span class="g" style="background:#D9473B;font-weight:700;font-size:20px;padding:4px 14px">۱ روز تأخیر</span></td></tr>
+  <tr><td class="n">سیمِ آرماتوربندی — ۳۰۰ کیلو</td><td>۵ روز دیگر</td><td>—</td><td><span class="g" style="background:#E5A21E;font-weight:700;font-size:20px;padding:4px 14px">در انتظارِ تأیید</span></td></tr>
   </table></div>
 </div>
 
@@ -81,6 +80,6 @@ td.n{font-weight:700}
 </div>
 <script>
 const q=new URLSearchParams(location.search);document.getElementById(q.get('page')).style.display='block';
-if(q.get('upd')){document.getElementById('sp').innerHTML='<b style="color:#1FA34A">تأمین‌کننده‌ی ب</b>';document.getElementById('st').innerHTML='<span class="g" style="background:#2F6FE4;font-weight:700;font-size:13px">در راه · حواله‌ی ۴۸۲۷</span>';}
+if(q.get('upd')){document.getElementById('sp').innerHTML='<b style="color:#1FA34A">تأمین‌کننده‌ی ب</b>';document.getElementById('st').innerHTML='<span class="g" style="background:#2F6FE4;font-weight:700;font-size:20px;padding:4px 14px">در راه · حواله‌ی ۴۸۲۷</span>';}
 window.boxes=()=>Object.fromEntries([...document.querySelectorAll('[id]')].filter(e=>e.offsetParent).map(e=>{const r=e.getBoundingClientRect();return [e.id,[r.x,r.y,r.width,r.height].map(v=>Math.round(v*2))]}));
 </script></body></html>

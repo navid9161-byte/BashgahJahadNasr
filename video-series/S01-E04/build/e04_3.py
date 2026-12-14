@@ -1,4 +1,4 @@
-# Builds raw/S01-E04-3 frames: laptop mockup, material-request page -> supplier evaluation (sample data)
+# Builds raw/S01-E04-3 frames: Kaveh -> late request row -> supplier evaluation -> row reassigned to supplier B -> Kaveh calls site (sample data)
 import sys, os
 from PIL import Image, ImageDraw, ImageFilter
 D=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(D)
@@ -8,7 +8,7 @@ REQ=Image.open(os.path.join(ROOT,'frames/E04-3-req.png')).convert('RGB')
 REQ2=Image.open(os.path.join(ROOT,'frames/E04-3-req2.png')).convert('RGB')
 LAST=Image.open(os.path.join(ROOT,'frames/E04-2-last.png')).convert('RGB')      # last frame of video 2 (1080x1920)
 CALL=Image.open(os.path.join(ROOT,'frames/E04-3-call.jpg')).convert('RGB')      # 1584x2816, laptop kept out of crop
-ROWQ=(90,1248,2320,98); SPST=(90,1248,806,98)
+ROWQ=(90,1272,2320,130); SPST=(90,1272,1168,130)
 SUP=Image.open(os.path.join(ROOT,'frames/E04-3-sup.png')).convert('RGB')
 LATE=(56,372,777,236); RD=(98,764,2304,104); RA=(98,868,2304,104)   # page px (x,y,w,h) from desktop.html boxes()
 def ease(t): t=max(0,min(1,t)); return t*t*(3-2*t)
@@ -37,7 +37,7 @@ def screen(page,v,rings):
 def crop_at(img,cx,cy,cw):
     ch=cw*16/9
     return img.crop((int(cx-cw/2),int(cy-ch/2),int(cx+cw/2),int(cy+ch/2))).resize((W,H),Image.LANCZOS)
-FULL=(0,0,2880); VL=(0,1080,1700); V2=(1010,600,1420); VU=(0,1080,1700)
+FULL=(0,0,2880); VL=(40,300,2400); V2=(1010,600,1420); VU=(40,300,2400)
 f=0
 def save(im):
     global f; im.save(os.path.join(out,'%04d.png'%f)); f+=1
@@ -57,6 +57,6 @@ for i in range(int(2.6*FPS)):
 for i in range(int(1.6*FPS)):
     t=i/FPS; save(screen(REQ2,VU,[(SPST,ease((t-0.2)/0.3))]))
 # E 8.4-10s: Kaveh calls the site (crop keeps laptop out of frame)
-for i in range(int(1.6*FPS)):
+for i in range(240-f):
     t=i/FPS; z=ease(t/1.6); save(crop_at(CALL,620,1200-20*z,1000-60*z))
 print(f)
