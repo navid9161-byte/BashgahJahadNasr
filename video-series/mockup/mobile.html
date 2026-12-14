@@ -1,0 +1,60 @@
+<!doctype html><html dir="rtl" lang="fa"><head><meta charset="utf-8"><style>
+@font-face{font-family:V;font-weight:400;src:url(fonts/vazirmatn-400.ttf)}
+@font-face{font-family:V;font-weight:500;src:url(fonts/vazirmatn-500.ttf)}
+@font-face{font-family:V;font-weight:700;src:url(fonts/vazirmatn-700.ttf)}
+@font-face{font-family:V;font-weight:900;src:url(fonts/vazirmatn-900.ttf)}
+*{box-sizing:border-box}html,body{margin:0;width:360px;height:653px;overflow:hidden;font-family:V;color:#0F1A2E;background:#F5F7FB}
+.top{height:48px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-bottom:1px solid #EEF1F5;font-size:19px;color:#1d2535}
+.top .l{display:flex;gap:16px;direction:ltr}
+.main{padding:10px 12px}
+.bc{display:flex;gap:6px;align-items:center;font-size:10.5px;color:#556}.chip{background:#FDEBD8;color:#D9792B;border-radius:12px;padding:3px 9px;font-weight:700}
+h1{font-size:16px;font-weight:900;margin:8px 0 8px}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.b{border:1px solid #DDE2EA;background:#fff;border-radius:9px;padding:5px 10px;font-size:11px;font-weight:700;color:#333}
+.b.g{background:#E7F6EC;border-color:#E7F6EC;color:#1E9E4A}.b.y{background:#C9961E;border-color:#C9961E;color:#1b1406}
+.tabs{display:flex;background:#fff;border:1px solid #E6EAF1;border-radius:12px;padding:4px;gap:4px;margin-bottom:8px}
+.tabs div{font-size:11px;font-weight:700;padding:6px 9px;border-radius:9px;color:#333}.tabs .on{background:#0F1A2E;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.card{position:relative;background:#fff;border:1px solid #E6EAF1;border-radius:13px;padding:9px 12px 8px 9px;height:88px}
+.card:after{content:'';position:absolute;right:0;top:9px;bottom:9px;width:3.5px;border-radius:3px;background:var(--c)}
+.ic{width:26px;height:26px;border-radius:8px;background:#F1F4F8;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--c)}
+.val{font-size:19px;font-weight:900;margin-top:3px}.lab{font-size:10.5px;color:#444;font-weight:500}
+.nav{position:absolute;bottom:0;left:0;right:0;height:54px;background:#fff;border-top:1px solid #E6EAF1;display:flex;justify-content:space-around;align-items:center;font-size:9.5px;color:#556;text-align:center}
+.nav div span{display:block;font-size:17px;line-height:20px}
+.toast{position:absolute;left:12px;right:12px;top:440px;background:#E7F6EC;border:1px solid #9ED7B1;color:#16733A;border-radius:12px;padding:9px 12px;font-size:12px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.dim{position:absolute;inset:0;background:rgba(10,18,34,.45)}
+.modal{position:absolute;left:10px;right:10px;top:62px;background:#fff;border-radius:18px;overflow:hidden}
+.mh{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid #EEF1F5;font-weight:900;font-size:14px}
+.mh .x{width:28px;height:28px;border:1px solid #DDE2EA;border-radius:8px;text-align:center;line-height:26px;color:#666;font-weight:400}
+.mb{padding:12px 16px;font-size:11.5px}.mb label{display:block;font-weight:700;margin:9px 0 4px}
+.in{border:1px solid #DDE2EA;border-radius:10px;padding:9px 11px;font-size:12px;background:#fff}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:11.5px}th{background:#0F1A2E;color:#fff;padding:8px 6px;text-align:right;font-weight:700}
+th:first-child{border-radius:0 10px 0 0}th:last-child{border-radius:10px 0 0 0}td{padding:6px 4px}
+.mf{display:flex;gap:8px;padding:12px 16px;border-top:1px solid #EEF1F5;margin-top:6px}
+</style></head><body>
+<div class="top"><span>☰</span><div class="l"><span>⚲</span><span>🔔︎</span><span>💬︎</span></div></div>
+<div class="main">
+ <div class="bc"><span class="chip">🚚 تدارکات و انبار</span>›<span>انبارِ کارگاه</span>›<span>موجودیِ کارگاه‌ها</span></div>
+ <h1>انبارِ کارگاه — موجودی و مصرفِ مصالح</h1>
+ <div class="tabs"><div class="on">موجودیِ کارگاه‌ها</div><div>مصرف و انحراف</div><div>فهرستِ کالاها</div></div>
+ <div class="btns"><span class="b g" id="rcv">⊕ رسیدِ دستی</span><span class="b y">ثبتِ مصرف/خروج</span><span class="b">⇄ انتقال بین کارگاه‌ها</span><span class="b">انبارگردانی</span><span class="b">حداقلِ موجودی و مقدارِ مجاز</span></div>
+ <div class="grid">
+  <div class="card" style="--c:#2F6FE4"><div class="ic">▦</div><div class="val" id="cnt">۴۱</div><div class="lab">قلمِ موجود در کارگاه‌ها</div></div>
+  <div class="card" id="low" style="--c:#D9473B"><div class="ic">▭</div><div class="val" style="color:#D9473B">۱</div><div class="lab">زیرِ حداقلِ موجودی</div></div>
+  <div class="card" style="--c:#1FA34A"><div class="ic">↗</div><div class="val">۰</div><div class="lab">مصرفِ بیش از مجاز</div></div>
+  <div class="card" style="--c:#1FA34A"><div class="ic">!</div><div class="val">۰</div><div class="lab">موجودیِ منفی</div></div>
+ </div>
+</div>
+<div class="nav"><div><span>◎</span>داشبورد</div><div><span>▤</span>کارتابل</div><div><span>▣</span>گزارشِ روزانه</div><div><span>✉</span>پیام‌ها</div><div><span>☰</span>منو</div></div>
+<div id="ov"></div>
+<script>
+const q=new URLSearchParams(location.search).get('s')||'stock';
+if(q==='after'){document.getElementById('cnt').textContent='۴۲';document.getElementById('ov').innerHTML='<div class="toast">✓ رسید ثبت شد: ۱۲ تن میلگردِ ۱۶ وارد انبار شد.</div>'}
+if(q==='modal'){document.getElementById('ov').innerHTML=`<div class="dim"></div><div class="modal"><div class="mh"><span>رسیدِ دستیِ کالا به کارگاه</span><span class="x">✕</span></div><div class="mb">
+<label>پروژه *</label><div class="in">پروژه‌ی نمونه — تقاطعِ غیرهم‌سطح</div>
+<label>تاریخ *</label><div class="in">۱۴۰۵/۰۹/۲۳</div>
+<table><tr><th>کالا</th><th>مقدار</th><th>واحد</th></tr><tr><td><div class="in">میلگرد A3 قطرِ ۱۶</div></td><td><div class="in">۱۲٬۰۰۰</div></td><td><div class="in">کیلوگرم</div></td></tr></table>
+<label>توضیحات</label><div class="in">حواله‌ی ۴۸۲۷ — تأمین‌کننده‌ی ب</div></div>
+<div class="mf"><span class="b y" id="ok" style="padding:8px 18px;font-size:13px">✓ تأیید</span><span class="b" style="padding:8px 16px;font-size:13px">انصراف</span></div></div>`}
+window.boxes=()=>{const o={};for(const id of ['low','ok','rcv']){const e=document.getElementById(id);if(e){const r=e.getBoundingClientRect();o[id]=[r.x,r.y,r.width,r.height].map(v=>Math.round(v*3))}}return o};
+</script></body></html>
