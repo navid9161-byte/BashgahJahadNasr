@@ -15,3 +15,7 @@
 3. Check that objects are not floating or joined to the wrong thing.
 4. Check that faces and clothes match the reference.
 5. If there is a problem, fix it with an **edit** of the same image and a precise prompt; never accept "a small issue".
+
+## Sound for AI clips
+- **Never use the sound the AI clip makes:** it often contains fake, unclear speech. Remove it entirely and use real sound effects from Epidemic, kept quiet.
+- The theme music must always be the main sound. Keep the background sound quiet (about ۴۰- dB on its own).
