@@ -5,6 +5,10 @@ D=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(D)
 out=sys.argv[1]; os.makedirs(out,exist_ok=True)
 FPS=24; W,H=1080,1920; GOLD=(243,180,51)
 REQ=Image.open(os.path.join(ROOT,'frames/E04-3-req.png')).convert('RGB')
+REQ2=Image.open(os.path.join(ROOT,'frames/E04-3-req2.png')).convert('RGB')
+LAST=Image.open(os.path.join(ROOT,'frames/E04-2-last.png')).convert('RGB')      # last frame of video 2 (1080x1920)
+CALL=Image.open(os.path.join(ROOT,'frames/E04-3-call.jpg')).convert('RGB')      # 1584x2816, laptop kept out of crop
+ROWQ=(90,1248,2320,98); SPST=(90,1248,806,98)
 SUP=Image.open(os.path.join(ROOT,'frames/E04-3-sup.png')).convert('RGB')
 LATE=(56,372,777,236); RD=(98,764,2304,104); RA=(98,868,2304,104)   # page px (x,y,w,h) from desktop.html boxes()
 def ease(t): t=max(0,min(1,t)); return t*t*(3-2*t)
@@ -30,20 +34,29 @@ def screen(page,v,rings):
         L=Image.new('RGBA',(SW,SH),(0,0,0,0)); ImageDraw.Draw(L).rounded_rectangle(box,14,outline=GOLD+(int(255*a),),width=6)
         G=L.filter(ImageFilter.GaussianBlur(8)); scr.alpha_composite(G); scr.alpha_composite(L)
     m=LAP.copy(); m.paste(scr.convert('RGB'),(SX,SY)); return m
-FULL=(0,0,2880); V1=(0,190,1500); V2=(1010,600,1420)
+def crop_at(img,cx,cy,cw):
+    ch=cw*16/9
+    return img.crop((int(cx-cw/2),int(cy-ch/2),int(cx+cw/2),int(cy+ch/2))).resize((W,H),Image.LANCZOS)
+FULL=(0,0,2880); VL=(0,1080,1700); V2=(1010,600,1420); VU=(0,1080,1700)
 f=0
 def save(im):
     global f; im.save(os.path.join(out,'%04d.png'%f)); f+=1
-# A 0-4.5s: request page, hold, zoom to KPI cards, ring on "late"
-for i in range(int(4.5*FPS)):
-    t=i/FPS; v=lerp(FULL,V1,ease((t-0.6)/1.8))
-    save(screen(REQ,v,[(LATE,ease((t-2.5)/0.4))]))
-# B 4.5-8.5s: supplier evaluation, zoom to table; ring on D row, then moves to A row
-for i in range(int(4.0*FPS)):
-    t=i/FPS; v=lerp(FULL,V2,ease(t/0.8))
-    r=lerp(RD,RA,ease((t-2.8)/0.5))
-    save(screen(SUP,v,[(r,ease((t-0.8)/0.3))]))
-# C 8.5-10s: slight zoom out, ring stays on A
-for i in range(int(1.5*FPS)):
-    t=i/FPS; save(screen(SUP,lerp(V2,(0,180,2720),ease(t/1.5)),[(RA,1)]))
+# A 0-1.2s: Kaveh (end of video 2) -> fade to laptop
+for i in range(int(1.2*FPS)):
+    t=i/FPS; a=ease((t-0.6)/0.6)
+    k=LAST.crop((int(40*t),int(70*t),int(1080-40*t),int(1920-70*t))).resize((W,H),Image.LANCZOS)
+    save(Image.blend(k,screen(REQ,FULL,[]),a))
+# B 1.2-4.2s: request list, zoom to the late row (red)
+for i in range(int(3.0*FPS)):
+    t=i/FPS; save(screen(REQ,lerp(FULL,VL,ease((t-0.2)/1.2)),[(ROWQ,ease((t-1.3)/0.3))]))
+# C 4.2-6.8s: supplier evaluation; ring D row, then A row
+for i in range(int(2.6*FPS)):
+    t=i/FPS; v=lerp(FULL,V2,ease(t/0.6)); r=lerp(RD,RA,ease((t-1.5)/0.4))
+    save(screen(SUP,v,[(r,ease((t-0.5)/0.3))]))
+# D 6.8-8.4s: request row updated: supplier B, on the way
+for i in range(int(1.6*FPS)):
+    t=i/FPS; save(screen(REQ2,VU,[(SPST,ease((t-0.2)/0.3))]))
+# E 8.4-10s: Kaveh calls the site (crop keeps laptop out of frame)
+for i in range(int(1.6*FPS)):
+    t=i/FPS; z=ease(t/1.6); save(crop_at(CALL,620,1200-20*z,1000-60*z))
 print(f)
