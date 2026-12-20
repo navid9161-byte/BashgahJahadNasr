@@ -1,0 +1,10 @@
+[
+ {
+  "name": "S01-E05-1",
+  "raw": "raw/S01-E05-1.mp4",
+  "music_at": 0,
+  "ambient": 1.0,
+  "clock": [["clock-1000-corner.png", 0, 10]],
+  "layers": [["E05-1-sub1.png", 1.2, 4.6]]
+ }
+]

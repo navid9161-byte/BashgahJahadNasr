@@ -56,5 +56,13 @@ if(q==='modal'){document.getElementById('ov').innerHTML=`<div class="dim"></div>
 <table><tr><th>کالا</th><th>مقدار</th><th>واحد</th></tr><tr><td><div class="in">میلگرد A3 قطرِ ۱۶</div></td><td><div class="in">۱۲٬۰۰۰</div></td><td><div class="in">کیلوگرم</div></td></tr></table>
 <label>توضیحات</label><div class="in">حواله‌ی ۴۸۲۷ — تأمین‌کننده‌ی ب</div></div>
 <div class="mf"><span class="b y" id="ok" style="padding:8px 18px;font-size:13px">✓ تأیید</span><span class="b" style="padding:8px 16px;font-size:13px">انصراف</span></div></div>`}
-window.boxes=()=>{const o={};for(const id of ['low','ok','rcv']){const e=document.getElementById(id);if(e){const r=e.getBoundingClientRect();o[id]=[r.x,r.y,r.width,r.height].map(v=>Math.round(v*3))}}return o};
+if(q==='count'){document.getElementById('ov').innerHTML=`<div class="dim"></div><div class="modal"><div class="mh"><span>انبارگردانیِ کارگاه</span><span class="x">✕</span></div><div class="mb">
+<label>پروژه</label><div class="in">پروژه‌ی نمونه — تقاطعِ غیرهم‌سطح</div>
+<label>تاریخ</label><div class="in">۱۴۰۵/۰۹/۲۳</div>
+<table><tr><th>کالا</th><th>دفتر</th><th>شمارش</th><th>اختلاف</th></tr>
+<tr id="cem"><td style="font-weight:700">سیمانِ تیپ ۲ (کیسه)</td><td>۸۰</td><td><div class="in" style="padding:6px 8px">۴۲</div></td><td id="diff" style="color:#D9473B;font-weight:900;font-size:15px">۳۸-</td></tr>
+<tr><td style="font-weight:700">میلگردِ ۱۶ (تن)</td><td>۱۲</td><td><div class="in" style="padding:6px 8px">۱۲</div></td><td style="color:#1FA34A;font-weight:700">۰</td></tr>
+<tr><td style="font-weight:700">سیمِ آرماتوربندی (کیلو)</td><td>۳۰۰</td><td><div class="in" style="padding:6px 8px">۳۰۰</div></td><td style="color:#1FA34A;font-weight:700">۰</td></tr></table></div>
+<div class="mf"><span class="b y" style="padding:8px 18px;font-size:13px">✓ ثبتِ شمارش</span><span class="b" style="padding:8px 16px;font-size:13px">انصراف</span></div></div>`}
+window.boxes=()=>{const o={};for(const id of ['low','ok','rcv','cem','diff']){const e=document.getElementById(id);if(e){const r=e.getBoundingClientRect();o[id]=[r.x,r.y,r.width,r.height].map(v=>Math.round(v*3))}}return o};
 </script></body></html>
