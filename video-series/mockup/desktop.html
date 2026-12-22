@@ -77,6 +77,30 @@ td.n{font-weight:700}
  </div>
 </div>
 
+<div class="page" id="dev">
+ <div class="crumb"><span class="pill">📋 گزارش روزانه</span><span>›</span><span>مصرفِ مصالح</span><span>›</span><span>مصرف و انحراف</span></div>
+ <div class="head"><h1>مصرفِ مصالح در برابرِ نُرم — سیمان</h1><div class="btns"><span class="btn">این هفته</span><span class="btn">PDF / چاپ</span></div></div>
+ <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+  <div class="card" style="--c:#2F6FE4"><div class="ic">🏗</div><div class="val">۳</div><div class="lab">جبهه‌ی فعال</div></div>
+  <div class="card" style="--c:#0F1A2E"><div class="ic">▦</div><div class="val">۴۰۰ کیسه</div><div class="lab">مصرفِ سیمانِ هفته (از گزارش‌هایِ روزانه)</div></div>
+  <div class="card" id="over" style="--c:#D9473B"><div class="ic">⚠</div><div class="val" style="color:#D9473B">۱</div><div class="lab">مصرف بیش از مجاز</div></div>
+ </div>
+ <div class="box" style="height:520px;position:relative">
+  <div style="font-size:18px;font-weight:700">مصرفِ سیمان به تفکیکِ جبهه (درصدِ مقدارِ مجاز)</div>
+  <div id="chart" style="position:absolute;left:60px;right:60px;top:70px;bottom:70px;border-bottom:2px solid #C8CFDB">
+   <div id="norm" style="position:absolute;left:-20px;right:-20px;bottom:300px;border-top:4px dashed #C9971E;z-index:2"></div>
+   <div style="position:absolute;left:-20px;bottom:310px;font-size:17px;font-weight:900;color:#B5841A;background:#fff;padding:0 8px;z-index:2">مقدارِ مجاز (نُرم) ۱۰۰٪</div>
+   <div id="bN" style="position:absolute;right:90px;width:200px;bottom:0;height:342px;background:#D9473B;border-radius:12px 12px 0 0"><div style="position:absolute;top:64px;width:100%;text-align:center;font-size:30px;font-weight:900;color:#fff">۱۱۴٪</div></div>
+   <div style="position:absolute;right:430px;width:200px;bottom:0;height:288px;background:#2F6FE4;border-radius:12px 12px 0 0"><div style="position:absolute;top:14px;width:100%;text-align:center;font-size:30px;font-weight:900;color:#fff">۹۶٪</div></div>
+   <div style="position:absolute;right:770px;width:200px;bottom:0;height:276px;background:#1FA34A;border-radius:12px 12px 0 0"><div style="position:absolute;top:14px;width:100%;text-align:center;font-size:30px;font-weight:900;color:#fff">۹۲٪</div></div>
+   <div style="position:absolute;right:90px;width:200px;bottom:-46px;text-align:center;font-size:21px;font-weight:900;color:#D9473B">جبهه‌ی شمالی</div>
+   <div style="position:absolute;right:430px;width:200px;bottom:-46px;text-align:center;font-size:21px;font-weight:700">جبهه‌ی جنوبی</div>
+   <div style="position:absolute;right:770px;width:200px;bottom:-46px;text-align:center;font-size:21px;font-weight:700">جبهه‌ی شرقی</div>
+  </div>
+ </div>
+ <div class="note" id="nN" style="font-size:16px;color:#0F1729;font-weight:700">جبهه‌ی شمالی: مجاز ۱۴۰ کیسه · مصرف ۱۶۰ کیسه · <span style="color:#D9473B">انحراف ۱۴+٪</span></div>
+</div>
+
 </div>
 <script>
 const q=new URLSearchParams(location.search);document.getElementById(q.get('page')).style.display='block';
