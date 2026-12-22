@@ -101,9 +101,29 @@ td.n{font-weight:700}
  <div class="note" id="nN" style="font-size:16px;color:#0F1729;font-weight:700">جبهه‌ی شمالی: مجاز ۱۴۰ کیسه · مصرف ۱۶۰ کیسه · <span style="color:#D9473B">انحراف ۱۴+٪</span></div>
 </div>
 
+<div class="page" id="match">
+ <div class="crumb"><span class="pill">🚚 تدارکات و انبار</span><span>›</span><span>خرید</span><span>›</span><span>تطبیقِ سه‌طرفه</span></div>
+ <div class="head"><h1>تطبیقِ سه‌طرفه: سفارش، رسید، فاکتور، پرداخت</h1><div class="btns"><span class="btn">PDF / چاپ</span><span class="btn">بروزرسانی</span></div></div>
+ <div class="grid" style="grid-template-columns:repeat(4,1fr)">
+  <div class="card" style="--c:#2F6FE4"><div class="ic">🧾</div><div class="val">۳</div><div class="lab">خریدِ باز</div></div>
+  <div class="card" id="part" style="--c:#E07A2E"><div class="ic">⚠</div><div class="val" style="color:#E07A2E">۱</div><div class="lab">رسیدِ ناقص</div></div>
+  <div class="card" style="--c:#5B3FD6"><div class="ic">↑</div><div class="val">۰</div><div class="lab">فاکتورِ بیش از سفارش</div></div>
+  <div class="card" style="--c:#1FA34A"><div class="ic">✓</div><div class="val">۰</div><div class="lab">پرداختِ بیش از کالایِ رسیده</div></div>
+ </div>
+ <div class="box" style="padding:12px 16px">
+  <table style="font-size:22px"><tr><th>کالا</th><th>سفارش</th><th>رسید</th><th>فاکتور</th><th>پرداخت</th><th>هشدار</th></tr>
+  <tr id="mc"><td class="n">سیمانِ تیپ ۲ (کیسه)<div style="font-size:15px;color:#6B7487;font-weight:500">سفارشِ ۱۰۲۴ · تأمین‌کننده‌ی ج</div></td><td class="n">۱۰۰</td><td class="n" style="color:#E07A2E">۶۰</td><td class="n">۱۰۰</td><td class="n">۰</td><td id="mw"><span class="g" style="font-weight:700;font-size:20px;padding:4px 14px;background:#E07A2E">رسیدِ ناقص: ۴۰ کیسه</span></td></tr>
+  <tr><td class="n">میلگردِ ۱۶ (تن)<div style="font-size:15px;color:#6B7487;font-weight:500">حواله‌ی ۴۸۲۷ · تأمین‌کننده‌ی ب</div></td><td>۱۲</td><td>۱۲</td><td>۱۲</td><td>۰</td><td><span class="g" style="font-weight:700;font-size:20px;padding:4px 14px;background:#1FA34A">✓ منطبق</span></td></tr>
+  <tr><td class="n">سیمِ آرماتوربندی (کیلو)<div style="font-size:15px;color:#6B7487;font-weight:500">سفارشِ ۱۰۲۲ · تأمین‌کننده‌ی ج</div></td><td>۳۰۰</td><td>۳۰۰</td><td>۳۰۰</td><td>۰</td><td><span class="g" style="font-weight:700;font-size:20px;padding:4px 14px;background:#1FA34A">✓ منطبق</span></td></tr>
+  </table>
+  <div style="display:flex;gap:14px;align-items:center;margin-top:16px"><span class="btn gold" id="msgbtn" style="font-size:20px;padding:10px 22px">✉ پیام به تأمین‌کننده‌ی ج</span><span id="toast" style="display:none;background:#E8F7EE;color:#167A3A;border:1.5px solid #9AD9B0;border-radius:12px;padding:10px 18px;font-size:19px;font-weight:700">✓ پیام ارسال شد: «۴۰ کیسه‌ی باقی‌مانده امروز به کارگاه برسد.»</span></div>
+ </div>
+</div>
+
 </div>
 <script>
 const q=new URLSearchParams(location.search);document.getElementById(q.get('page')).style.display='block';
 if(q.get('upd')){document.getElementById('sp').innerHTML='<b style="color:#1FA34A">تأمین‌کننده‌ی ب</b>';document.getElementById('st').innerHTML='<span class="g" style="background:#2F6FE4;font-weight:700;font-size:20px;padding:4px 14px">در راه · حواله‌ی ۴۸۲۷</span>';}
+if(q.get('msg')){document.getElementById('toast').style.display='inline-block';}
 window.boxes=()=>Object.fromEntries([...document.querySelectorAll('[id]')].filter(e=>e.offsetParent).map(e=>{const r=e.getBoundingClientRect();return [e.id,[r.x,r.y,r.width,r.height].map(v=>Math.round(v*2))]}));
 </script></body></html>
