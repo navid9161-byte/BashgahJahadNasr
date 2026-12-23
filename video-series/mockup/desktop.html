@@ -120,6 +120,32 @@ td.n{font-weight:700}
  </div>
 </div>
 
+<div class="page" id="treasury">
+ <div class="crumb"><span class="pill">💰 مالی</span><span>›</span><span>خزانه‌داری</span><span>›</span><span>نمایِ کلی</span></div>
+ <div class="head"><h1>خزانه‌داری — نمایِ کلی</h1><div class="btns"><span class="btn">PDF / چاپ</span><span class="btn">بروزرسانی</span></div></div>
+ <div class="grid" style="grid-template-columns:repeat(4,1fr)">
+  <div class="card" style="--c:#2F6FE4"><div class="ic">🏦</div><div class="val">۴٬۲۵۰ <span style="font-size:15px;font-weight:500">میلیون ریال</span></div><div class="lab">موجودیِ بانک‌ها</div></div>
+  <div class="card" style="--c:#5B3FD6"><div class="ic">💵</div><div class="val">۱۸۰ <span style="font-size:15px;font-weight:500">میلیون ریال</span></div><div class="lab">صندوق</div></div>
+  <div class="card" style="--c:#C9971E"><div class="ic">👛</div><div class="val">۹۵ <span style="font-size:15px;font-weight:500">میلیون ریال</span></div><div class="lab">تنخواه</div></div>
+  <div class="card" id="usable" style="--c:#1FA34A"><div class="ic">✓</div><div class="val" style="color:#1FA34A">۲٬۵۲۵ <span style="font-size:15px;font-weight:500">میلیون ریال</span></div><div class="lab">قابلِ استفاده (پس از چک‌هایِ فردا)</div></div>
+ </div>
+ <div style="display:grid;grid-template-columns:1.05fr 1fr;gap:14px">
+  <div class="box" style="padding:12px 16px"><div style="font-size:18px;font-weight:900;margin-bottom:8px">چک‌هایِ پرداختیِ ۳۰ روزِ آینده</div>
+   <table style="font-size:17px"><tr><th>سررسید</th><th>در وجهِ</th><th>مبلغ (م.ر)</th><th>وضعیت</th></tr>
+   <tbody id="tmr" style="background:#FFF8E6"><tr><td class="n">فردا</td><td class="n">تأمین‌کننده‌ی ج (سیمان)</td><td class="n">۸۵۰</td><td><span class="g" style="font-weight:700;font-size:18px;padding:3px 12px;background:#E07A2E">فردا</span></td></tr>
+   <tr><td class="n">فردا</td><td class="n">پیمانکارِ نمونه</td><td class="n">۷۰۰</td><td><span class="g" style="font-weight:700;font-size:18px;padding:3px 12px;background:#E07A2E">فردا</span></td></tr>
+   <tr><td class="n">فردا</td><td class="n">اجاره‌ی ماشین‌آلات</td><td class="n">۴۵۰</td><td><span class="g" style="font-weight:700;font-size:18px;padding:3px 12px;background:#E07A2E">فردا</span></td></tr></tbody>
+   <tr><td>۶ روز دیگر</td><td>تأمین‌کننده‌ی الف</td><td>۳۲۰</td><td><span class="g" style="font-weight:700;font-size:18px;padding:3px 12px;background:#2F6FE4">در جریان</span></td></tr>
+   <tr><td>۱۹ روز دیگر</td><td>تأمین‌کننده‌ی ب</td><td>۶۱۰</td><td><span class="g" style="font-weight:700;font-size:18px;padding:3px 12px;background:#2F6FE4">در جریان</span></td></tr>
+   </table><div style="font-size:16px;font-weight:700;margin-top:8px">جمعِ چک‌هایِ فردا: <span style="color:#E07A2E">۲٬۰۰۰ میلیون ریال</span></div></div>
+  <div class="box" style="padding:12px 16px"><div style="font-size:18px;font-weight:900;margin-bottom:8px">مانده‌ی بانک: دفتر در برابرِ صورت‌حساب (ریال)</div>
+   <table style="font-size:16px"><tr><th>حساب</th><th>دفتر</th><th>صورت‌حساب</th><th></th></tr>
+   <tr><td class="n">بانکِ نمونه ۱ (جاری)</td><td>۲٬۸۰۰٬۰۰۰٬۰۰۰</td><td>۲٬۸۰۰٬۰۰۰٬۰۰۰</td><td><span class="g" style="font-weight:700;font-size:18px;padding:3px 12px;background:#1FA34A">✓</span></td></tr>
+   <tr id="diff" style="background:#FDECEA"><td class="n">بانکِ نمونه ۲ (جاری)</td><td>۱٬۴۵۰٬۰۰۰٬۰۰۰</td><td style="color:#D9473B;font-weight:700">۱٬۴۴۹٬۸۵۰٬۰۰۰</td><td><span class="g" style="font-weight:700;font-size:18px;padding:3px 12px;background:#D9473B">اختلاف ۱۵۰٬۰۰۰</span></td></tr>
+   </table><div style="margin-top:14px"><span class="btn" id="recbtn" style="font-size:16px">⇄ مغایرت‌گیری</span></div></div>
+ </div>
+</div>
+
 </div>
 <script>
 const q=new URLSearchParams(location.search);document.getElementById(q.get('page')).style.display='block';
