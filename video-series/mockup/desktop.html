@@ -146,11 +146,30 @@ td.n{font-weight:700}
  </div>
 </div>
 
+<div class="page" id="recon">
+ <div class="crumb"><span class="pill">💰 مالی</span><span>›</span><span>خزانه‌داری</span><span>›</span><span>مغایرت‌گیریِ بانکی</span></div>
+ <div class="head"><h1>مغایرت‌گیریِ بانکی — بانکِ نمونه ۲ (جاری)</h1><div class="btns"><span class="btn">صورتِ مغایرت</span><span class="btn">PDF / چاپ</span></div></div>
+ <div id="drop" style="border:2.5px dashed #C9971E;border-radius:16px;background:#FFFBEF;height:100px;display:flex;align-items:center;justify-content:center;gap:16px;font-size:22px;color:#8A6A12;margin-bottom:16px">
+  <span id="dz">فایلِ اکسلِ صورت‌حسابِ بانک را این‌جا رها کنید</span>
+  <span id="chip" style="display:none;align-items:center;gap:12px;background:#fff;border:2px solid #1FA34A;border-radius:12px;padding:8px 20px;font-weight:700;font-size:22px;color:#0F1729"><span style="background:#1FA34A;color:#fff;border-radius:6px;padding:2px 8px;font-size:14px">XLSX</span>صورت‌حسابِ بانکِ نمونه ۲ <span style="color:#1FA34A">۵ ردیف</span></span>
+ </div>
+ <div id="tabs2" style="display:grid;grid-template-columns:1fr 120px 1fr;font-size:21px">
+  <div class="box" style="padding:12px 14px" id="bank"><div style="font-size:24px;font-weight:900;margin-bottom:10px">صورت‌حسابِ بانک (ریال)</div><table style="font-size:27px"><tr id="b1"><td class="n">واریزِ کارفرما</td><td style="direction:ltr;text-align:left">+۹۰۰٬۰۰۰٬۰۰۰</td></tr><tr id="b2"><td class="n">چکِ ۴۵۱۲ (تأمین‌کننده‌ی الف)</td><td style="direction:ltr;text-align:left">−۲۴۰٬۰۰۰٬۰۰۰</td></tr><tr id="b3"><td class="n">انتقال به صندوق</td><td style="direction:ltr;text-align:left">−۵۰٬۰۰۰٬۰۰۰</td></tr><tr id="b4"><td class="n">حقوقِ پرسنل</td><td style="direction:ltr;text-align:left">−۳۱۰٬۰۰۰٬۰۰۰</td></tr><tr id="b5"><td class="n">کارمزدِ خدماتِ بانکی</td><td style="direction:ltr;text-align:left">−۱۵۰٬۰۰۰</td></tr></table></div>
+  <div></div>
+  <div class="box" style="padding:12px 14px" id="ledger"><div style="font-size:24px;font-weight:900;margin-bottom:10px">دفترِ شرکت (ریال)</div><table style="font-size:27px"><tr id="l2"><td class="n">پرداختِ چکِ ۴۵۱۲</td><td style="direction:ltr;text-align:left">−۲۴۰٬۰۰۰٬۰۰۰</td></tr><tr id="l1"><td class="n">دریافت از کارفرما</td><td style="direction:ltr;text-align:left">+۹۰۰٬۰۰۰٬۰۰۰</td></tr><tr id="l4"><td class="n">سندِ حقوق</td><td style="direction:ltr;text-align:left">−۳۱۰٬۰۰۰٬۰۰۰</td></tr><tr id="l3"><td class="n">انتقال به صندوق</td><td style="direction:ltr;text-align:left">−۵۰٬۰۰۰٬۰۰۰</td></tr><tr id="l5" style="visibility:hidden;background:#E8F7EE"><td class="n" style="color:#167A3A">کارمزدِ بانک (ثبتِ خودکار)</td><td style="direction:ltr;text-align:left;color:#167A3A">−۱۵۰٬۰۰۰</td></tr></table></div>
+ </div>
+ <div style="display:flex;gap:14px;align-items:center;margin-top:16px">
+  <span id="res" style="background:#FDEBDD;color:#B4561B;border-radius:12px;padding:12px 20px;font-size:24px;font-weight:700">۴ ردیف منطبق، ۱ ردیفِ بی‌جفت: کارمزدِ بانک ۱۵۰٬۰۰۰ ریال</span>
+  <span class="btn gold" id="feebtn" style="font-size:24px;padding:12px 24px">＋ ثبت در دفتر</span>
+ </div>
+</div>
+
 </div>
 <script>
 const q=new URLSearchParams(location.search);document.getElementById(q.get('page')).style.display='block';
 if(q.get('upd')){document.getElementById('sp').innerHTML='<b style="color:#1FA34A">تأمین‌کننده‌ی ب</b>';document.getElementById('st').innerHTML='<span class="g" style="background:#2F6FE4;font-weight:700;font-size:20px;padding:4px 14px">در راه · حواله‌ی ۴۸۲۷</span>';}
 if(q.get('fix')){const r=document.getElementById('mc');r.children[2].innerHTML='<b style="color:#1FA34A">۱۰۰</b>';document.getElementById('mw').innerHTML='<span class="g" style="font-weight:700;font-size:20px;padding:4px 14px;background:#1FA34A">✓ منطبق · آماده‌ی پرداخت</span>';const v=document.querySelector('#part .val');v.textContent='۰';v.style.color='#1FA34A';document.getElementById('msgbtn').parentElement.style.visibility='hidden';}
+if(q.get('page')=='recon'){const st=q.get('st')||'a';if(st=='a'){tabs2.style.visibility='hidden';res.parentElement.style.visibility='hidden';}else{dz.style.display='none';chip.style.display='inline-flex';}if(st=='c'){l5.style.visibility='visible';feebtn.style.visibility='hidden';res.style.background='#E8F7EE';res.style.color='#167A3A';res.textContent='✓ بدونِ مغایرت — مانده‌ی دفتر = مانده‌ی بانک = ۱٬۴۴۹٬۸۵۰٬۰۰۰ ریال';}}
 if(q.get('msg')){document.getElementById('toast').style.display='inline-block';}
 window.boxes=()=>Object.fromEntries([...document.querySelectorAll('[id]')].filter(e=>e.offsetParent).map(e=>{const r=e.getBoundingClientRect();return [e.id,[r.x,r.y,r.width,r.height].map(v=>Math.round(v*2))]}));
 </script></body></html>

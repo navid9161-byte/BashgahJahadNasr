@@ -43,5 +43,25 @@
     10
    ]
   ]
+ },
+ {
+  "name": "S01-E06-3",
+  "raw": "raw/S01-E06-3.mp4",
+  "music_at": 20,
+  "ambient": 1.0,
+  "clock": [
+   [
+    "clock-1040-corner.png",
+    0,
+    10
+   ]
+  ],
+  "layers": [
+   [
+    "E06-3-sub1.png",
+    5.0,
+    7.3
+   ]
+  ]
  }
 ]
