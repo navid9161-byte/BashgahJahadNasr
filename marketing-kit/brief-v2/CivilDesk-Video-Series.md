@@ -23,7 +23,7 @@
 
 | کد | شخصیت | توصیفِ تصویری (برایِ prompt) |
 |---|---|---|
-| `[ARMAN]` | مهندس آرمان، مدیرِ پروژه | Iranian man, early 30s, short dark hair, neat short beard, slim, white hard hat, navy work jacket with thin gold piping, hi-vis vest on site, carries a tablet |
+| `[ARMAN]` | مهندس آرمان، مدیرِ پروژه | Iranian man, early 30s, short dark hair, CLEAN-SHAVEN (no beard, no moustache), slim, white hard hat, orange work coverall with reflective stripes (as built in stories 3–5) |
 | `[HOSSEIN]` | حسین، سرپرستِ کارگاه | Iranian man, mid 50s, weathered tanned face, grey stubble, thick moustache, broad shoulders, yellow hard hat, orange hi-vis vest, dusty boots, calloused hands |
 | `[NILOOFAR]` | نیلوفر، کارشناسِ ارشدِ مالی | Iranian woman, early 30s, navy headscarf, rectangular glasses, cream blouse, dark blazer, calm and precise |
 | `[KAVEH]` | مهندس کاوه، تأمین و بازرگانی | Iranian man, late 30s, curly black hair, light blue shirt with rolled sleeves, lanyard, always holding a phone |
