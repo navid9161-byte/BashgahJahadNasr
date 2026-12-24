@@ -1,5 +1,42 @@
 [
- {"name": "S01-E07-1", "raw": "raw/S01-E07-1.mp4", "music_at": 0, "ambient": 1.0,
-  "clock": [["clock-1100-corner.png", 0, 10]],
-  "layers": [["E07-1-sub1.png", 1.6, 4.6]]}
+ {
+  "name": "S01-E07-1",
+  "raw": "raw/S01-E07-1.mp4",
+  "music_at": 0,
+  "ambient": 1.0,
+  "clock": [
+   [
+    "clock-1100-corner.png",
+    0,
+    10
+   ]
+  ],
+  "layers": [
+   [
+    "E07-1-sub1.png",
+    1.6,
+    4.6
+   ]
+  ]
+ },
+ {
+  "name": "S01-E07-2",
+  "raw": "raw/S01-E07-2.mp4",
+  "music_at": 0,
+  "ambient": 1.0,
+  "clock": [
+   [
+    "clock-1105-corner.png",
+    0,
+    10
+   ]
+  ],
+  "layers": [
+   [
+    "E07-2-sub1.png",
+    3.4,
+    5.8
+   ]
+  ]
+ }
 ]
