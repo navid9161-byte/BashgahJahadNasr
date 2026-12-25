@@ -32,7 +32,7 @@ def screen(page, v, rings):
         L = Image.new('RGBA', (SW, SH), (0, 0, 0, 0)); ImageDraw.Draw(L).rounded_rectangle(box, 14, outline=GOLD + (int(255 * a),), width=6)
         scr.alpha_composite(L.filter(ImageFilter.GaussianBlur(8))); scr.alpha_composite(L)
     m = LAP.copy(); m.paste(scr.convert('RGB'), (SX, SY)); return m
-V0 = (40, 20, 2400); V1 = (700, 280, 1760); V2 = (100, 360, 2300)
+V0 = (40, 20, 2400); V1 = (50, 330, 2410); V2 = (100, 360, 2300)
 for f in range(144):
     t = f / FPS
     if t < 2.7:
