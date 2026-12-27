@@ -1,5 +1,5 @@
 #!/bin/bash
-# Encodes raw/S01-E08-N.mp4. Usage: build/raw.sh <sound_dir> <v1 frames dir from build/e08_1.py|->
+# Encodes raw/S01-E08-N.mp4. Usage: build/raw.sh <sound_dir> <v1 frames dir from build/e08_1.py|-> [v2 frames dir from build/e08_2.py]
 # sound_dir: fresh Epidemic downloads room.mp3 (08bdfe0c), click.mp3 (78e23a2d), pencil.mp3 (43f24449)
 set -e; A=$1; V="fps=24,scale=1080:1920:flags=lanczos,setsar=1,format=yuv420p"
 if [ "$2" != "-" ]; then
@@ -11,4 +11,13 @@ ffmpeg -v error -y -framerate 24 -i $2/%04d.png -i raw/E08-1-ai-a.mp4 -i raw/E08
 [r][k][w]amix=inputs=3:normalize=0:duration=first,aformat=channel_layouts=stereo[s]" \
  -map "[v]" -map "[s]" -t 10 -c:v libx264 -crf 16 -c:a aac -b:a 192k raw/S01-E08-1.mp4
 echo -n "v1 "; ffprobe -v error -show_entries format=duration -of csv=p=0 raw/S01-E08-1.mp4
+fi
+# v2: all frames from build/e08_2.py; room tone, letter attached (paper drop) 3.6s, send click 4.8s, approved chime 6.2s
+# sound_dir also needs: drop.mp3 (cda39aae), chime.mp3 (aaa20ea0)
+if [ -n "$3" ]; then
+ffmpeg -v error -y -framerate 24 -i $3/%04d.png -i $A/room.mp3 -i $A/drop.mp3 -i $A/click.mp3 -i $A/chime.mp3 -filter_complex \
+"[0:v]setsar=1,format=yuv420p[v];[1:a]atrim=170:180,asetpts=PTS-STARTPTS[r];[2:a]volume=0.5,adelay=3550|3550[d];[3:a]volume=0.5,adelay=4800|4800[k];[4:a]volume=0.35,adelay=6200|6200[h];\
+[r][d][k][h]amix=inputs=4:normalize=0:duration=first,aformat=channel_layouts=stereo[s]" \
+ -map "[v]" -map "[s]" -t 10 -c:v libx264 -crf 16 -c:a aac -b:a 192k raw/S01-E08-2.mp4
+echo -n "v2 "; ffprobe -v error -show_entries format=duration -of csv=p=0 raw/S01-E08-2.mp4
 fi

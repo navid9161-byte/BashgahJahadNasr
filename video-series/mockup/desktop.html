@@ -220,6 +220,24 @@ td.n{font-weight:700}
  </div>
 </div>
 
+<div class="page" id="co3">
+ <div class="crumb"><span class="pill">📁 پروژه‌ها</span><span>›</span><span>دستورِ تغییر و ادعا</span><span>›</span><span>دستورِ تغییرِ ۳</span></div>
+ <div class="head"><h1>دستورِ تغییرِ ۳ — دیوارِ حائلِ ضلعِ شرقی &nbsp;<span id="stb" style="display:inline-block;font-size:22px;padding:6px 18px;border-radius:12px;background:#E6EAF1;color:#4A5468;vertical-align:middle">پیش‌نویس</span></h1><div class="btns"><span class="btn gold" id="cosend" style="font-size:20px;padding:10px 22px">ارسال برایِ تأیید</span></div></div>
+ <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:14px">
+  <div style="background:#fff;border:1.5px solid #E6EAF1;border-radius:14px;padding:14px 20px" id="f1"><div style="font-size:18px;color:#6B7487">نوع</div><div style="font-size:27px;font-weight:700;margin-top:4px"><span style="background:#FFF4D6;color:#8A6A12;border-radius:10px;padding:2px 14px">کارِ اضافه</span></div></div><div style="background:#fff;border:1.5px solid #E6EAF1;border-radius:14px;padding:14px 20px" id="f2"><div style="font-size:18px;color:#6B7487">شرح</div><div style="font-size:27px;font-weight:700;margin-top:4px">دیوارِ حائلِ بتنی، ۴۲ متر طول</div></div><div style="background:#fff;border:1.5px solid #E6EAF1;border-radius:14px;padding:14px 20px" id="f3"><div style="font-size:18px;color:#6B7487">درخواست‌کننده</div><div style="font-size:27px;font-weight:700;margin-top:4px">کارفرما (تماسِ تلفنی، ۱۱:۴۵)</div></div>
+  <div style="background:#fff;border:1.5px solid #E6EAF1;border-radius:14px;padding:14px 20px" id="f4"><div style="font-size:18px;color:#6B7487">مبلغ (ریال)</div><div style="font-size:27px;font-weight:700;margin-top:4px"><span style="direction:ltr;display:inline-block">۱٬۸۵۰٬۰۰۰٬۰۰۰</span></div></div><div style="background:#fff;border:1.5px solid #E6EAF1;border-radius:14px;padding:14px 20px" id="f5"><div style="font-size:18px;color:#6B7487">مدتِ درخواستی</div><div style="font-size:27px;font-weight:700;margin-top:4px">۱۲ روز</div></div>
+  <div style="background:#fff;border:1.5px dashed #C9971E;border-radius:14px;padding:14px 20px" id="att"><div style="font-size:18px;color:#6B7487">پیوست</div><div id="attv" style="font-size:22px;font-weight:700;margin-top:6px;color:#9AA3B5">＋ افزودنِ پیوست</div></div>
+ </div>
+ <div class="box" style="padding:16px 22px" id="tl">
+  <div style="display:flex;justify-content:space-between;font-size:22px;margin-bottom:12px"><b>مبلغِ قرارداد: <span id="camt" style="direction:ltr;display:inline-block">۸۴٬۰۰۰٬۰۰۰٬۰۰۰</span> ریال</b><b>پایانِ پروژه: <span id="cend">۲۰ خرداد ۱۴۰۶</span></b></div>
+  <div style="position:relative;height:64px;background:#F1F3F8;border-radius:12px">
+   <div style="position:absolute;right:0;top:0;bottom:0;width:78%;background:#0F1729;border-radius:12px;color:#fff;font-size:19px;display:flex;align-items:center;padding-right:18px">مهر ۱۴۰۵ ← خرداد ۱۴۰۶</div>
+   <div id="ext" style="position:absolute;right:78%;top:0;bottom:0;width:6%;background:#F3B433;border-radius:12px 0 0 12px;display:none"></div>
+   <div id="extl" style="position:absolute;right:85.5%;top:14px;font-size:20px;font-weight:900;color:#B07D10;display:none;white-space:nowrap">۱۲ روز تمدید</div>
+  </div>
+ </div>
+</div>
+
 </div>
 <script>
 const q=new URLSearchParams(location.search);document.getElementById(q.get('page')).style.display='block';
@@ -228,6 +246,12 @@ if(q.get('fix')){const r=document.getElementById('mc');r.children[2].innerHTML='
 if(q.get('page')=='recon'){const st=q.get('st')||'a';if(st=='a'){tabs2.style.visibility='hidden';res.parentElement.style.visibility='hidden';}else{dz.style.display='none';chip.style.display='inline-flex';}if(st=='c'){l5.style.visibility='visible';feebtn.style.visibility='hidden';res.style.background='#E8F7EE';res.style.color='#167A3A';res.textContent='✓ بدونِ مغایرت — مانده‌ی دفتر = مانده‌ی بانک = ۱٬۴۴۹٬۸۵۰٬۰۰۰ ریال';}}
 if(q.get('sent')){var sb=document.getElementById('sendbtn');sb.textContent='✓ ارسال شد';sb.style.background='#1FA34A';sb.style.borderColor='#1FA34A';sb.style.color='#fff';}
 if(q.get('ok')){var r=document.getElementById('q1');r.style.background='#EAF7EE';document.getElementById('q1s').innerHTML='<span class="g" style="font-size:17px;padding:4px 12px;background:#1FA34A">✓ تأیید شد — آماده‌ی پرداخت</span>';}
+var st=q.get('st');if(st&&document.getElementById('co3')){
+if(st>='b'){var a=document.getElementById('att');a.style.borderStyle='solid';a.style.borderColor='#E6EAF1';document.getElementById('attv').innerHTML='<span style="color:#0F1729">📎 نامه‌ی کارفرما ۱۴۰۵/۲۱۸ (PDF)</span>';}
+if(st=='b2'){var b=document.getElementById('stb');b.textContent='در انتظارِ تأیید';b.style.background='#FFF4D6';b.style.color='#8A6A12';var c=document.getElementById('cosend');c.textContent='✓ ارسال شد';c.style.background='#1FA34A';c.style.borderColor='#1FA34A';c.style.color='#fff';}
+if(st=='c'){var b=document.getElementById('stb');b.textContent='✓ تأییدشده';b.style.background='#1FA34A';b.style.color='#fff';var c=document.getElementById('cosend');c.style.visibility='hidden';
+document.getElementById('camt').textContent='۸۵٬۸۵۰٬۰۰۰٬۰۰۰';document.getElementById('camt').style.color='#1FA34A';document.getElementById('cend').textContent='۱ تیر ۱۴۰۶';document.getElementById('cend').style.color='#1FA34A';
+document.getElementById('ext').style.display='block';document.getElementById('extl').style.display='block';}}
 var dn=q.get('dn');if(dn!==null){for(var i=1;i<=4;i++)if(i>+dn)document.getElementById('d'+i).style.visibility='hidden';if(+dn<5)document.getElementById('net').style.visibility='hidden';}
 if(q.get('pop'))document.getElementById('pop').style.display='block';
 if(q.get('msg')){document.getElementById('toast').style.display='inline-block';}
