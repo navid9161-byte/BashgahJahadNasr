@@ -38,5 +38,30 @@
     9.9
    ]
   ]
+ },
+ {
+  "name": "S01-E08-3",
+  "raw": "raw/S01-E08-3.mp4",
+  "music_at": 20,
+  "ambient": 1.0,
+  "clock": [
+   [
+    "clock-1205-corner.png",
+    0,
+    10
+   ]
+  ],
+  "layers": [
+   [
+    "E08-3-head.png",
+    3.6,
+    6.6
+   ],
+   [
+    "E08-3-bar.png",
+    4.0,
+    10
+   ]
+  ]
  }
 ]
