@@ -1,0 +1,14 @@
+#!/bin/bash
+# Encodes raw/S01-E08-N.mp4. Usage: build/raw.sh <sound_dir> <v1 frames dir from build/e08_1.py|->
+# sound_dir: fresh Epidemic downloads room.mp3 (08bdfe0c), click.mp3 (78e23a2d), pencil.mp3 (43f24449)
+set -e; A=$1; V="fps=24,scale=1080:1920:flags=lanczos,setsar=1,format=yuv420p"
+if [ "$2" != "-" ]; then
+# v1: pickup frames 0-1.2s -> Arman on the phone (clip A 0-4.4s, xfade 0.3 at 0.9) -> sketch + reach for laptop (clip B, xfade 0.3 at 5.0)
+# room tone, tap 0.6s, pencil 5.1-7.9s
+ffmpeg -v error -y -framerate 24 -i $2/%04d.png -i raw/E08-1-ai-a.mp4 -i raw/E08-1-ai-b.mp4 -i $A/room.mp3 -i $A/click.mp3 -i $A/pencil.mp3 -filter_complex \
+"[0:v]setsar=1,format=yuv420p[p];[1:v]$V,trim=0:4.4,setpts=PTS-STARTPTS[a];[2:v]$V,setpts=PTS-STARTPTS[b];[p][a]xfade=transition=fade:duration=0.3:offset=0.9[pa];[pa][b]xfade=transition=fade:duration=0.3:offset=5.0[v];\
+[3:a]atrim=160:170,asetpts=PTS-STARTPTS[r];[4:a]volume=0.5,adelay=600|600[k];[5:a]atrim=2:4.8,asetpts=PTS-STARTPTS,volume=0.6,afade=t=in:d=0.2,afade=t=out:st=2.4:d=0.4,adelay=5100|5100[w];\
+[r][k][w]amix=inputs=3:normalize=0:duration=first,aformat=channel_layouts=stereo[s]" \
+ -map "[v]" -map "[s]" -t 10 -c:v libx264 -crf 16 -c:a aac -b:a 192k raw/S01-E08-1.mp4
+echo -n "v1 "; ffprobe -v error -show_entries format=duration -of csv=p=0 raw/S01-E08-1.mp4
+fi
