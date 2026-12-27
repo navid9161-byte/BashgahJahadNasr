@@ -269,6 +269,16 @@ td.n{font-weight:700}
  </div>
 </div>
 
+<div class="page" id="gantt">
+ <style>.grow{display:flex;border-top:1.5px solid #E6EAF1}</style>
+ <div class="crumb"><span class="pill">🗓 زمان‌بندی</span><span>›</span><span>گانتِ پروژه</span></div>
+ <div class="head"><h1>زمان‌بندی — گانتِ پروژه</h1><div class="btns"><span id="gnote" style="display:none;font-size:19px;font-weight:700;color:#8A6A12;background:#FFF8E6;border:1.5px solid #F1D38A;border-radius:12px;padding:8px 16px">⚡ از دستورِ تغییرِ ۳ — به سرپرستِ کارگاه ابلاغ شد</span></div></div>
+ <div class="box" style="padding:0">
+  <div style="display:flex"><div style="width:330px"></div><div style="flex:1;display:flex"><div style="flex:1;text-align:center;font-size:20px;font-weight:700;border-right:1.5px solid #E6EAF1;padding:8px 0">دی</div><div style="flex:1;text-align:center;font-size:20px;font-weight:700;border-right:1.5px solid #E6EAF1;padding:8px 0">بهمن</div><div style="flex:1;text-align:center;font-size:20px;font-weight:700;border-right:1.5px solid #E6EAF1;padding:8px 0">اسفند</div><div style="flex:1;text-align:center;font-size:20px;font-weight:700;border-right:1.5px solid #E6EAF1;padding:8px 0">فروردین</div><div style="flex:1;text-align:center;font-size:20px;font-weight:700;border-right:1.5px solid #E6EAF1;padding:8px 0">اردیبهشت</div><div style="flex:1;text-align:center;font-size:20px;font-weight:700;border-right:1.5px solid #E6EAF1;padding:8px 0">خرداد</div><div style="flex:1;text-align:center;font-size:20px;font-weight:700;border-right:1.5px solid #E6EAF1;padding:8px 0">تیر</div></div></div>
+  <div id="gr0" class="grow"><div style="width:330px;font-size:22px;font-weight:700;padding:0 14px;display:flex;align-items:center">اسکلتِ بتنی</div><div style="flex:1;position:relative;height:64px;border-right:1.5px solid #E6EAF1"><div id="gb0" style="position:absolute;top:14px;bottom:14px;right:0.00%;width:22.86%;background:#0F1729;border-radius:8px"></div></div></div><div id="gr1" class="grow"><div style="width:330px;font-size:22px;font-weight:700;padding:0 14px;display:flex;align-items:center">سفت‌کاری</div><div style="flex:1;position:relative;height:64px;border-right:1.5px solid #E6EAF1"><div id="gb1" style="position:absolute;top:14px;bottom:14px;right:17.14%;width:34.29%;background:#0F1729;border-radius:8px"></div></div></div><div id="gr2" class="grow"><div style="width:330px;font-size:22px;font-weight:700;padding:0 14px;display:flex;align-items:center">تأسیسات</div><div style="flex:1;position:relative;height:64px;border-right:1.5px solid #E6EAF1"><div id="gb2" style="position:absolute;top:14px;bottom:14px;right:28.57%;width:37.14%;background:#0F1729;border-radius:8px"></div></div></div><div id="grnew" style="display:none;background:#FFF8E6" class="grow"><div style="width:330px;font-size:22px;font-weight:700;padding:0 14px;display:flex;align-items:center">دیوارِ حائلِ ضلعِ شرقی</div><div style="flex:1;position:relative;height:64px;border-right:1.5px solid #E6EAF1"><div id="gb3" style="position:absolute;top:14px;bottom:14px;right:1.86%;width:7.86%;background:#F3B433;border-radius:8px"></div></div></div><div id="grmv" class="grow"><div style="width:330px;font-size:22px;font-weight:700;padding:0 14px;display:flex;align-items:center">محوطه‌سازی</div><div style="flex:1;position:relative;height:64px;border-right:1.5px solid #E6EAF1"><div id="gb4" style="position:absolute;top:14px;bottom:14px;right:62.86%;width:18.14%;background:#0F1729;border-radius:8px"></div></div></div><div id="grend" class="grow"><div style="width:330px;font-size:22px;font-weight:700;padding:0 14px;display:flex;align-items:center">تحویلِ موقت</div><div style="flex:1;position:relative;height:64px;border-right:1.5px solid #E6EAF1"><div id="gb5" style="position:absolute;top:14px;bottom:14px;right:81.00%;width:1.71%;background:#1FA34A;border-radius:8px"></div></div></div>
+ </div>
+</div>
+
 </div>
 <script>
 const q=new URLSearchParams(location.search);document.getElementById(q.get('page')).style.display='block';
@@ -285,6 +295,8 @@ document.getElementById('camt').textContent='۸۵٬۸۵۰٬۰۰۰٬۰۰۰';docum
 document.getElementById('ext').style.display='block';document.getElementById('extl').style.display='block';}}
 if(q.get('cf')){['bx','bxl','cfnote'].forEach(function(i){document.getElementById(i).style.display='block'});}
 if(q.get('cc')){document.getElementById('ccnew').style.display='table-row';}
+if(q.get('g')&&document.getElementById('gantt')){document.getElementById('grnew').style.display='flex';document.getElementById('gnote').style.display='inline-block';
+var b=document.getElementById('gb4');b.style.right='65.71%';b.style.background='#B07D10';var e=document.getElementById('gb5');e.style.right='86.71%';}
 var dn=q.get('dn');if(dn!==null){for(var i=1;i<=4;i++)if(i>+dn)document.getElementById('d'+i).style.visibility='hidden';if(+dn<5)document.getElementById('net').style.visibility='hidden';}
 if(q.get('pop'))document.getElementById('pop').style.display='block';
 if(q.get('msg')){document.getElementById('toast').style.display='inline-block';}
